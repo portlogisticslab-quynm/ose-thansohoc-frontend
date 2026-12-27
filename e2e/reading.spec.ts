@@ -32,6 +32,7 @@ test('đi trọn luồng và giữ dữ liệu sau khi tải lại', async ({ pa
   await expect(page.locator('#nen-tang .detail')).toHaveCount(5 + 1 + 3 + 3 + 3 + 2)
   await expect(page.getByRole('heading', { name: /Cầu nối Đường đời và Biểu đạt/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^Tháng \d+/ })).toHaveCount(12)
+  await expect(page.getByRole('heading', { name: /^Năm 20(28|29)$/ })).toHaveCount(2)
 
   await page.getByText('Xem phép tính').first().click()
   await expect(page.getByText('1 + 6 + 9 = 16 → 7')).toBeVisible()

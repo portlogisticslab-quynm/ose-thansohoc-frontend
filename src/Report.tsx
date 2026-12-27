@@ -259,6 +259,17 @@ function Cycles({ reading: { chart, content } }: { reading: Reading }) {
         </div>
       </article>
       <Months chart={chart} content={content} />
+      {(chart.next_years ?? []).length > 0 && <h3>Hai năm tiếp theo</h3>}
+      {(chart.next_years ?? []).map((y) => (
+        <article key={y.year} className="index">
+          <div className="num"><Pebbles n={y.value} /><b>{y.label}</b></div>
+          <div>
+            <h3>Năm {y.year}</h3>
+            <Reads entry={content[`personal_year.${y.value}`]} />
+            <Steps steps={y.steps} />
+          </div>
+        </article>
+      ))}
       <h3>Bốn đỉnh cao <small lang="en">Pinnacles</small></h3>
       <ol className="time">
         {chart.pinnacles.map((p) => (

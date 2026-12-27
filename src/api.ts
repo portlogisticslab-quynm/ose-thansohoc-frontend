@@ -24,6 +24,7 @@ export type Chart = {
   core: Index[]
   extra?: Index[]
   personal_months?: Month[]
+  next_years?: (Index & { year: number })[]
   karmic_lessons: number[]
   hidden_passion: { values: number[]; count: number }
   karmic_debts: { value: number; index: string }[]
