@@ -7,6 +7,7 @@ import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Home } from './Home'
 import { Method, Privacy, Profiles } from './Pages'
+import { Pair } from './Pair'
 import { Report } from './Report'
 import { useProfiles } from './store'
 
@@ -29,6 +30,7 @@ function App() {
       <header className="top noprint">
         <a href="#/" className="brand">Tina</a>
         <nav aria-label="Trang chính">
+          <a href="#/hop-doi">Xem hợp đôi</a>
           <a href="#/ho-so">Hồ sơ</a>
           <a href="#/phuong-phap">Phương pháp</a>
           <a href="#/rieng-tu">Quyền riêng tư</a>
@@ -36,6 +38,7 @@ function App() {
       </header>
       {page === 'bai' && profile ? <Report key={profile.id} profile={profile} />
         : page === 'bai' || page === 'ho-so' ? <Profiles />
+        : page === 'hop-doi' ? <Pair />
         : page === 'phuong-phap' ? <Method />
         : page === 'rieng-tu' ? <Privacy />
         : <Home />}

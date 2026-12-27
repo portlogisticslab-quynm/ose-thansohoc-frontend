@@ -83,6 +83,14 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
 export const getChart = (full_name: string, birth_date: string, view_year: number) =>
   call<Reading>('/api/v1/charts', { full_name, birth_date, view_year })
 
+export type Pair = {
+  people: { life_path: number; hearts_desire: number; personal_year: number }[]
+  rows: { key: string; labels: string[]; pair: number; sum: number; gap: number; entry: string; steps: string[] }[]
+  content: Record<string, Entry>
+}
+export const getPair = (people: { full_name: string; birth_date: string }[], view_year: number) =>
+  call<Pair>('/api/v1/pairs', { people, view_year })
+
 export const getSynthesis = (
   indices: { key: string; value: number; mark?: Mark }[],
   use_ai: boolean,

@@ -4,7 +4,7 @@ import { Breath } from './Breath'
 import { BirthGrid, Pebbles } from './Pebbles'
 import { updateProfile, type Profile } from './store'
 
-const NAMES: Record<string, [string, string]> = {
+export const NAMES: Record<string, [string, string]> = {
   life_path: ['Đường đời', 'Life Path'],
   birthday: ['Ngày sinh', 'Birthday'],
   expression: ['Biểu đạt', 'Expression'],
@@ -215,7 +215,7 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
   return <section id={id} className="band part"><h2>{title}</h2><div className="body">{children}</div></section>
 }
 
-function Reads({ entry }: { entry?: Entry }) {
+export function Reads({ entry }: { entry?: Entry }) {
   if (!entry) return <p className="pending">Phần diễn giải này đang được biên soạn.</p>
   return (
     <>
@@ -229,7 +229,7 @@ function Reads({ entry }: { entry?: Entry }) {
   )
 }
 
-function Steps({ steps }: { steps: string[] }) {
+export function Steps({ steps }: { steps: string[] }) {
   return (
     <details className="steps">
       <summary>Xem phép tính</summary>

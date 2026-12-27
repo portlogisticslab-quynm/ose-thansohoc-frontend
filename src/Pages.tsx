@@ -52,6 +52,11 @@ export function Method() {
       </p>
       <h2>Biểu đồ ngày sinh</h2>
       <p>Phần này theo David A. Phillips và được đặt riêng. Quy tắc lấy từ nguồn công khai, chưa đối chiếu với sách.</p>
+      <h2>Xem hợp đôi</h2>
+      <p>
+        Theo Decoz, app so hai người ở cùng một vị trí bằng ba thứ: cặp số, tổng và khoảng cách. App không chấm điểm và
+        không nói hai người có nên ở bên nhau hay không, vì cách tính này không cho biết điều đó.
+      </p>
       <h2>Giới hạn</h2>
       <p>
         Thần số học là một hệ thống diễn giải biểu tượng. Phép tính nhất quán không có nghĩa là lời diễn giải đúng với
@@ -75,6 +80,7 @@ export function Privacy() {
     <main className="band narrow">
       <h1>Quyền riêng tư</h1>
       <p>Họ tên và ngày sinh được gửi tới máy chủ của app để tính, rồi trả kết quả về. App không lưu lại và không ghi chúng vào nhật ký máy chủ.</p>
+      <p>Ở trang Xem hợp đôi, tên và ngày sinh của hai người chỉ dùng để tính. App không lưu người thứ hai thành hồ sơ.</p>
       <p>Hồ sơ, đánh dấu và nhật ký chỉ nằm trong trình duyệt của bạn. Bạn xóa chúng bất cứ lúc nào ở trang <a href="#/ho-so">Hồ sơ</a>.</p>
       <p>Nếu bạn chọn cho AI viết phần tổng hợp, app gửi các chỉ số và đánh dấu của bạn tới Anthropic, công ty cung cấp AI. Họ có thể lưu dữ liệu này 30 ngày. Tên và ngày sinh đầy đủ không được gửi.</p>
       <p>App không dùng quảng cáo và không theo dõi bạn qua trang khác.</p>

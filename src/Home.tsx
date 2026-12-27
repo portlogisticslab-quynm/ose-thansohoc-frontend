@@ -6,7 +6,7 @@ import { addProfile, useProfiles } from './store'
 const THIS_YEAR = new Date().getFullYear()
 const pad = (n: number) => String(n).padStart(2, '0')
 
-function toIso(d: string, m: string, y: string): string | null {
+export function toIso(d: string, m: string, y: string): string | null {
   const [day, month, year] = [Number(d), Number(m), Number(y)]
   const date = new Date(Date.UTC(year, month - 1, day))
   const real =
