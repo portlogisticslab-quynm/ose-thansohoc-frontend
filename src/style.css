@@ -30,6 +30,7 @@ fieldset { border: 0; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { min-height: 44px; padding: 8px 18px; border: 1.5px solid currentColor; border-radius: 10px; background: transparent; cursor: pointer; }
 button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+a.button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; }
 button:disabled { opacity: .6; cursor: progress; }
 input:not([type]), textarea, select { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--soft); border-radius: 10px; background: var(--bg); }
 input[type=radio], input[type=checkbox] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--hot); flex: none; }

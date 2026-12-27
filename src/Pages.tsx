@@ -8,7 +8,8 @@ export function Profiles() {
     <main className="band narrow">
       <h1>Hồ sơ trên máy này</h1>
       <p>Hồ sơ chỉ nằm trong trình duyệt này. Xóa dữ liệu trình duyệt cũng sẽ xóa hồ sơ.</p>
-      {profiles.length === 0 && <p>Chưa có hồ sơ nào. <a href="#/">Tính chỉ số đầu tiên</a></p>}
+      {profiles.length === 0 && <p>Chưa có hồ sơ nào.</p>}
+      <a className="button" href="#/">Tạo hồ sơ mới</a>
       <ul className="profiles">
         {profiles.map((p) => (
           <li key={p.id}>

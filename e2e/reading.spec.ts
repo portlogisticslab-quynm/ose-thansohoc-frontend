@@ -73,6 +73,9 @@ test('báo rõ khi nhập sai', async ({ page }) => {
 test('xóa sạch dữ liệu trên máy', async ({ page }) => {
   await openReading(page)
   await page.getByRole('link', { name: 'Hồ sơ' }).click()
+  await page.getByRole('link', { name: 'Tạo hồ sơ mới' }).click()
+  await expect(page.getByLabel('Họ tên khai sinh, có dấu')).toHaveValue('')
+  await page.getByRole('link', { name: 'Hồ sơ' }).click()
   await page.getByRole('button', { name: 'Xóa toàn bộ dữ liệu' }).click()
   await page.getByRole('button', { name: 'Xóa hết' }).click()
   await expect(page.getByText('Chưa có hồ sơ nào.')).toBeVisible()
