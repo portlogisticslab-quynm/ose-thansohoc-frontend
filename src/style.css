@@ -95,6 +95,8 @@ input[type=radio], input[type=checkbox] { width: 20px; height: 20px; margin: 2px
 .time li { padding: 14px; border-radius: 14px; }
 .time .now { background: var(--panel); }
 .ask { font-weight: 700; }
+.detail { display: grid; gap: 2px; }
+.item h3 { margin: 0 !important; }
 .where, .by, .pending, time { color: var(--soft); font-size: 15px; }
 .steps summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .steps ol { padding: 12px 14px; background: var(--panel); border-radius: 10px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -151,7 +153,9 @@ footer { color: var(--soft); }
   :root { color-scheme: light; }
   .noprint, .parts, .marks, .steps summary { display: none !important; }
   .band { padding: 12px 0; }
-  .part { grid-template-columns: minmax(0, 1fr); }
+  .part, .part .body, .time { display: block; }
+  .part .body > *, .time li { margin-bottom: 16px; }
+  .part h2 { margin-bottom: 14px; }
   .cover, .quick li { background: none; color: #000; }
   .birthgrid > div { print-color-adjust: exact; }
   .notice { background: none; color: #000; border: 1px solid #000; }
@@ -159,6 +163,6 @@ footer { color: var(--soft); }
   .choices:not(:has(:checked)) { display: none; }
   .quick .pebbles { fill: #000; }
   .quick li { border: 1px solid #999; }
-  .index, .item, .time li, .synthesis article { break-inside: avoid; }
+  .item, .time li, .detail, .synthesis article { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }

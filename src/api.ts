@@ -14,6 +14,7 @@ export type Index = {
 }
 export type Stage = { order: number; value: number; steps: string[] }
 export type Pinnacle = Stage & { from_age: number; to_age: number | null; karmic_debt: number | null }
+export type Month = { month: number; value: number; steps: string[] }
 export type Period = Stage & { from_year: number; to_year: number | null }
 export type Chart = {
   ruleset: string
@@ -21,6 +22,8 @@ export type Chart = {
   birth_date: string
   birth_day: number
   core: Index[]
+  extra?: Index[]
+  personal_months?: Month[]
   karmic_lessons: number[]
   hidden_passion: { values: number[]; count: number }
   karmic_debts: { value: number; index: string }[]
@@ -39,6 +42,7 @@ export type Entry = {
   watch: string
   question: string
   action: string
+  details?: { title: string; text: string }[]
   draft: boolean
   source: string
 }

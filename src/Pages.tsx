@@ -41,6 +41,10 @@ export function Method() {
         App dùng hệ Hans Decoz cho mọi chỉ số chính. Ngày, tháng, năm sinh và từng từ trong tên được rút gọn riêng, rồi
         cộng lại và rút gọn tiếp. Các số 11, 22, 33 được giữ nguyên.
       </p>
+      <p>
+        Cầu nối là hiệu của hai chỉ số sau khi rút về một chữ số. Lối tư duy cộng tên gọi với ngày sinh; app coi từ cuối
+        của họ tên là tên gọi. Cân bằng cộng các chữ cái đầu. Tháng cá nhân cộng số của năm cá nhân với số của tháng.
+      </p>
       <h2>Tên tiếng Việt</h2>
       <p>
         App bỏ dấu và đổi Đ thành D để dùng bảng chữ A–Z. Đây là quy ước của app. Chữ Y là nguyên âm khi không đứng cạnh
@@ -59,6 +63,8 @@ export function Method() {
         <li><a href="https://worldnumerology.com/numerology-Y-vowel-consonant.htm" rel="noreferrer">Decoz: chữ Y</a></li>
         <li><a href="https://worldnumerology.com/numerology-pinnacles" rel="noreferrer">Decoz: đỉnh cao</a></li>
         <li><a href="https://worldnumerology.com/numerology-challenges" rel="noreferrer">Decoz: thử thách</a></li>
+        <li><a href="https://worldnumerology.com/blog/numerology-meaning-balance-number.htm" rel="noreferrer">Decoz: Cân bằng</a></li>
+        <li><a href="https://www.worldnumerology.com/numerology-about-personal-year-cycles.html" rel="noreferrer">Decoz: năm và tháng cá nhân</a></li>
       </ul>
     </main>
   )

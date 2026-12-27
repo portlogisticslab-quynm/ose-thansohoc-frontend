@@ -12,6 +12,14 @@ const NAMES: Record<string, [string, string]> = {
   personality: ['Nhân cách', 'Personality'],
   maturity: ['Trưởng thành', 'Maturity'],
 }
+// Các chỉ số thêm từ API 1.1; máy chủ cũ không trả về thì phần này ẩn đi.
+const EXTRA: Record<string, [string, string, string]> = {
+  bridge_path: ['Cầu nối Đường đời và Biểu đạt', 'Bridge', 'Khoảng cách giữa điều bạn đang học và điều bạn làm giỏi.'],
+  bridge_heart: ['Cầu nối Khát vọng và Nhân cách', 'Bridge', 'Khoảng cách giữa điều bạn muốn và điều người khác thấy.'],
+  rational: ['Lối tư duy', 'Rational Thought', 'Tính từ tên gọi, là từ cuối trong họ tên, và ngày sinh.'],
+  balance: ['Cân bằng', 'Balance', 'Gợi ý cách giữ thăng bằng khi có chuyện khó.'],
+  subconscious: ['Phản ứng khi bất ngờ', 'Subconscious Self', 'Đếm số loại số có trong tên. Tên tiếng Việt thường ngắn nên chỉ số này hay thấp.'],
+}
 const MARKS: [Mark, string][] = [
   ['dung', 'Đúng với tôi'],
   ['mot_phan', 'Một phần'],
@@ -152,6 +160,17 @@ export function Report({ profile }: { profile: Profile }) {
             </p>
           </div>
         )}
+        {(chart.extra ?? []).filter((i) => content[`${i.key}.${i.value}`]).map((i) => (
+          <article key={i.key} className="item">
+            <b className="n">{i.label}</b>
+            <div>
+              <h3>{EXTRA[i.key][0]} <small lang="en">{EXTRA[i.key][1]}</small></h3>
+              <p className="where">{EXTRA[i.key][2]}</p>
+              <Reads entry={content[`${i.key}.${i.value}`]} />
+              <Steps steps={i.steps} />
+            </div>
+          </article>
+        ))}
         <h3>Đam mê tiềm ẩn <small lang="en">Hidden Passion</small></h3>
         {chart.hidden_passion.values.map((n) => <Item key={n} n={n} entry={content[`hidden_passion.${n}`]} />)}
         <h3>Bài học nghiệp <small lang="en">Karmic Lessons</small></h3>
@@ -202,6 +221,9 @@ function Reads({ entry }: { entry?: Entry }) {
     <>
       <p>{entry.main}</p>
       <p><b>Mặt thuận:</b> {entry.strength} <b>Cần lưu ý:</b> {entry.watch}</p>
+      {entry.details?.map((d) => (
+        <div key={d.title} className="detail"><h4>{d.title}</h4><p>{d.text}</p></div>
+      ))}
       <p className="ask">{entry.question}</p>
     </>
   )
@@ -236,6 +258,7 @@ function Cycles({ reading: { chart, content } }: { reading: Reading }) {
           <Steps steps={chart.personal_year.steps} />
         </div>
       </article>
+      <Months chart={chart} content={content} />
       <h3>Bốn đỉnh cao <small lang="en">Pinnacles</small></h3>
       <ol className="time">
         {chart.pinnacles.map((p) => (
@@ -277,6 +300,30 @@ function Cycles({ reading: { chart, content } }: { reading: Reading }) {
         ))}
       </ol>
     </Part>
+  )
+}
+
+function Months({ chart, content }: Reading) {
+  const months = (chart.personal_months ?? []).filter((m) => content[`personal_month.${m.value}`])
+  if (!months.length) return null
+  const today = new Date()
+  const isNow = (month: number) => chart.personal_year.year === today.getFullYear() && month === today.getMonth() + 1
+  return (
+    <>
+      <h3>Mười hai tháng của năm {chart.personal_year.year} <small lang="en">Personal Months</small></h3>
+      <p>Mỗi tháng lấy số của năm cá nhân cộng với số của tháng. Các số lặp lại theo vòng chín.</p>
+      <ol className="time">
+        {months.map((m) => (
+          <li key={m.month} className={isNow(m.month) ? 'now' : ''}>
+            <b className="n">{m.value}</b>
+            <div>
+              <h4>Tháng {m.month}{isNow(m.month) && <em> tháng này</em>}</h4>
+              <Reads entry={content[`personal_month.${m.value}`]} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </>
   )
 }
 
