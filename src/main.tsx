@@ -10,6 +10,7 @@ import { Method, Privacy, Profiles } from './Pages'
 import { Pair } from './Pair'
 import { Report } from './Report'
 import { useProfiles } from './store'
+import { Tuvi } from './Tuvi'
 
 function App() {
   const [hash, setHash] = useState(location.hash)
@@ -31,6 +32,7 @@ function App() {
         <a href="#/" className="brand">Tina</a>
         <nav aria-label="Trang chính">
           <a href="#/hop-doi">Xem hợp đôi</a>
+          <a href="#/tu-vi">Lá số tử vi</a>
           <a href="#/ho-so">Hồ sơ</a>
           <a href="#/phuong-phap">Phương pháp</a>
           <a href="#/rieng-tu">Quyền riêng tư</a>
@@ -39,6 +41,7 @@ function App() {
       {page === 'bai' && profile ? <Report key={profile.id} profile={profile} />
         : page === 'bai' || page === 'ho-so' ? <Profiles />
         : page === 'hop-doi' ? <Pair />
+        : page === 'tu-vi' ? <Tuvi />
         : page === 'phuong-phap' ? <Method />
         : page === 'rieng-tu' ? <Privacy />
         : <Home />}

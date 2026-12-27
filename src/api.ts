@@ -92,6 +92,60 @@ export type Pair = {
 export const getPair = (people: { full_name: string; birth_date: string }[], view_year: number) =>
   call<Pair>('/api/v1/pairs', { people, view_year })
 
+export type Star = { name: string; element: string; level?: string | null; hard: boolean }
+export type TuviCell = {
+  branch: string
+  stem: string
+  element: string
+  palace: string
+  is_than: boolean
+  from_age: number
+  main: Star[]
+  minor: Star[]
+  flow: Star[]
+  ring: string
+  tuan: boolean
+  triet: boolean
+  decade_palace: string | null
+  year_palace: string | null
+}
+type Block = { title: string; text: string }
+export type Tuvi = {
+  chart: {
+    solar: string
+    lunar: { day: number; month: number; year: number; leap: boolean }
+    pillars: { year: string; month: string; day: string; hour: string }
+    polarity: string
+    nap_am: string
+    cuc: string
+    relation: string
+    menh_chu: string
+    than_chu: string
+    menh_place: number
+    than_place: number
+    view: { year: number; name: string; age: number; decade_place: number | null; year_place: number | null }
+    cells: TuviCell[]
+  }
+  reading: {
+    overview: Block[]
+    palaces: { place: number; palace: string; about: string; blocks: Block[]; question: string; phase: string }[]
+    now: Block[]
+    levels: string[]
+    draft: boolean
+  }
+}
+export type TuviInput = {
+  gender: 'nam' | 'nu'
+  calendar: 'duong' | 'am'
+  day: number
+  month: number
+  year: number
+  leap: boolean
+  hour: number
+  view_year: number
+}
+export const getTuvi = (input: TuviInput) => call<Tuvi>('/api/v1/tuvi', input)
+
 export const getSynthesis = (
   indices: { key: string; value: number; mark?: Mark }[],
   use_ai: boolean,
